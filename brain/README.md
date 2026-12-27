@@ -23,3 +23,17 @@ print(b.status())
 ```
 
 Each module is a sealed starting point. Extend inside the folder without rewriting the organism.
+
+## Automatic Synapse
+`brain/synapse/` — self-forming connections.
+- Forms on first use between any source and target
+- Strengthens with repeated firing
+- Decays if unused
+- Can be pruned below a weight threshold
+
+```python
+from brain.brain import TechnicalBrain
+b = TechnicalBrain()
+b.connect("frontal", "hippocampus", {"episode": "test"})
+print(b.synapses.status())
+```
