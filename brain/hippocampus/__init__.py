@@ -29,6 +29,8 @@ class LivingEpisodeStrand:
         return episode
 
 
+from .consolidation import Consolidation
+
 class Hippocampus:
     def __init__(self, max_episodes: int = 128):
         self.strand = LivingEpisodeStrand()
@@ -37,6 +39,7 @@ class Hippocampus:
         self.fitness: Dict[str, float] = {}
         # Open interface point — external sources can land here later
         self.external_interface_open = True
+        self.consolidation = Consolidation(self)
 
     def store(self, content: Dict[str, Any], tags: Optional[List[str]] = None,
               source: str = "internal") -> Dict[str, Any]:
