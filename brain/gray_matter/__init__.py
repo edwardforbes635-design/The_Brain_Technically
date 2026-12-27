@@ -1,12 +1,23 @@
 """
 Gray matter — writable, partitionable, recoverable processing units.
-Local compute regions that can be written, split, snapshotted, and restored.
+Also keeps ProcessingUnit for lobe compatibility.
 """
 from __future__ import annotations
 from typing import Dict, Any, List, Optional
 from datetime import datetime
 import copy
 import uuid
+
+
+class ProcessingUnit:
+    """Compatibility shim so existing lobes still import."""
+    def __init__(self, name: str, cores: int = 1):
+        self.name = name
+        self.cores = cores
+        self.state = {}
+
+    def compute(self, inputs: dict) -> dict:
+        return {"ok": True, "unit": self.name, "inputs": list(inputs.keys())}
 
 
 class Partition:
@@ -39,21 +50,16 @@ class Partition:
         }
 
     def restore(self, snap: Dict[str, Any]) -> bool:
-        if snap.get("id") != self.id and snap.get("name") != self.name:
-            return False
         self.data = copy.deepcopy(snap.get("data", {}))
         return True
 
 
 class GrayMatter:
-    """
-    Writable, partitionable, recoverable processing region.
-    """
     def __init__(self, name: str = "gray"):
         self.name = name
         self.partitions: Dict[str, Partition] = {}
         self.snapshots: List[Dict[str, Any]] = []
-        self._default = self.create_partition("default")
+        self.create_partition("default")
 
     def create_partition(self, name: str, capacity: int = 1024) -> Partition:
         p = Partition(name, capacity)
