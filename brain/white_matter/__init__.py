@@ -61,6 +61,8 @@ class SealedBox:
         return None
 
 
+from .myelination import MyelinationMatrix
+
 class WhiteMatter:
     """
     Strand matrix fabric.
@@ -68,6 +70,7 @@ class WhiteMatter:
     """
     def __init__(self):
         self.matrix = StrandMatrix()
+        self.myelination = MyelinationMatrix()
         self.boxes: Dict[str, SealedBox] = {}
         self.log: List[Dict[str, Any]] = []
 
@@ -89,6 +92,8 @@ class WhiteMatter:
             packet["payload"] = payload
             packet["sealed"] = False
 
+        effect = self.myelination.transmit_effect(source, target)
+        packet["myelination"] = effect
         packet = self.matrix.permeate(packet)
         self.log.append({
             "packet_id": packet["id"],
